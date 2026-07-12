@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Dashboard Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-square-check logo-icon"></i>
+                <h2>TaskFlow Pro</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+                <a href="#" class="menu-item" onclick="filterTasks('all')"><i class="fa-solid fa-list-check"></i> All Tasks <span class="badge badge-blue" id="badge-all">0</span></a>
+                <a href="#" class="menu-item" onclick="filterTasks('today')"><i class="fa-solid fa-calendar-day"></i> Today <span class="badge badge-red" id="badge-today">0</span></a>
+                <a href="#" class="menu-item" onclick="filterTasks('important')"><i class="fa-solid fa-star"></i> Important <span class="badge badge-orange" id="badge-important">0</span></a>
+                <a href="#" class="menu-item" onclick="filterTasks('completed')"><i class="fa-solid fa-circle-check"></i> Completed <span class="badge badge-green" id="badge-completed">0</span></a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-layer-group"></i> Categories</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Calendar</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Statistics</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-trash"></i> Trash</a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="daily-goal-card">
+                    <h4>Daily Goal</h4>
+                    <div class="goal-stats">
+                        <i class="fa-solid fa-bullseye target-icon"></i>
+                        <div class="progress-circle" id="goal-circle">0%</div>
+                    </div>
+                    <p>Keep smashing it! ✨</p>
+                </div>
+                <div class="quote-card">
+                    <p>"Plan your work and work your plan."</p>
+                    <span>— Napoleon Hill</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-bars toggle-menu"></i>
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search tasks...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="noti-dot">3</span>
+                    </div>
+                    <div class="theme-toggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Bhavyasri</span>
+                        <span class="user-status">Stay Productive!</span>
+                    </div>
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- DASHBOARD GRID CONTENT -->
+            <div class="content-grid">
+                
+                <!-- LEFT & MIDDLE COLUMN CONTENT -->
+                <div class="left-column">
+                    <!-- Welcome Banner & Summary Cards Row -->
+                    <div class="welcome-header">
+                        <div>
+                            <h1>Good Morning, Bhavyasri! 👋</h1>
+                            <p>Let's make today productive and amazing.</p>
+                        </div>
+                        <div class="live-time">
+                            <span>Today's Date</span>
+                            <div class="time-pill"><i class="fa-regular fa-clock"></i> <span id="live-clock">00:00 AM</span></div>
+                        </div>
+                    </div>
+
+                    <div class="summary-cards">
+                        <div class="card card-blue">
+                            <i class="fa-solid fa-clipboard-list card-icon"></i>
+                            <div>
+                                <span>Total Tasks</span>
+                                <h3 id="metric-total">0</h3>
+                                <small class="trend-up"><i class="fa-solid fa-caret-up"></i> Dynamic live sync</small>
+                            </div>
+                        </div>
+                        <div class="card card-green">
+                            <i class="fa-solid fa-circle-check card-icon"></i>
+                            <div>
+                                <span>Completed</span>
+                                <h3 id="metric-completed">0</h3>
+                                <small class="trend-up"><i class="fa-solid fa-caret-up"></i> Keep it up!</small>
+                            </div>
+                        </div>
+                        <div class="card card-orange">
+                            <i class="fa-solid fa-hourglass-half card-icon"></i>
+                            <div>
+                                <span>Pending</span>
+                                <h3 id="metric-pending">0</h3>
+                                <small class="trend-down"><i class="fa-solid fa-caret-down"></i> Active items</small>
+                            </div>
+                        </div>
+                        <div class="card card-pink">
+                            <i class="fa-solid fa-chart-line card-icon"></i>
+                            <div>
+                                <span>Productivity</span>
+                                <h3 id="metric-productivity">0%</h3>
+                                <small>Nice work! 🎉</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Input / Creation Section -->
+                    <div class="task-creator">
+                        <input type="text" id="custom-task-text" placeholder="What's on your mind today?">
+                        <div class="creator-options">
+                            <select id="custom-task-priority" class="opt-btn-select">
+                                <option value="High" style="color: #ef4444;">High Priority</option>
+                                <option value="Medium" selected style="color: #f59e0b;">Medium Priority</option>
+                                <option value="Low" style="color: #10b981;">Low Priority</option>
+                            </select>
+
+                            <select id="custom-task-category" class="opt-btn-select">
+                                <option value="Work" selected>💼 Work</option>
+                                <option value="Design">🎨 Design</option>
+                                <option value="Development">💻 Dev</option>
+                                <option value="Study">📚 Study</option>
+                                <option value="Personal">🧘 Personal</option>
+                                <option value="Health">💪 Health</option>
+                            </select>
+
+                            <input type="datetime-local" id="custom-task-datetime" class="opt-date-input">
+                            <button class="add-task-btn" id="submit-task-btn">Add Task <i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Task View Filters & Main List -->
+                    <div class="task-list-section">
+                        <div class="list-header-filters">
+                            <div class="filters">
+                                <span class="filter-tab active" data-filter="all">All</span>
+                                <span class="filter-tab" data-filter="today">Today</span>
+                                <span class="filter-tab" data-filter="important">Important</span>
+                                <span class="filter-tab" data-filter="completed">Completed</span>
+                            </div>
+                        </div>
+
+                        <!-- Tasks Items -->
+                        <div class="tasks-container">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN WIDGETS -->
+                <div class="right-column">
+                    <!-- Calendar Mini-Widget -->
+                    <div class="widget-card mini-calendar">
+                        <div class="calendar-header">
+                            <h3>July 2026</h3>
+                        </div>
+                        <div class="calendar-days-grid">
+                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            <span class="text-muted">28</span><span class="text-muted">29</span><span class="text-muted">30</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                            <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="cal-active">11</span>
+                            <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                            <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+                        </div>
+                    </div>
+
+                    <!-- Pomodoro Timer -->
+                    <div class="widget-card pomodoro-timer">
+                        <h4>Focus Time</h4>
+                        <div class="timer-display-row">
+                            <div class="timer-digits">25:00</div>
+                            <div class="play-btn-wrapper">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                        <p class="mode"><i class="fa-solid fa-apple-whole text-red"></i> Pomodoro Mode</p>
+                    </div>
+
+                    <!-- Task Progress Analytics Overview -->
+                    <div class="widget-card task-progress-widget">
+                        <div class="widget-title-row">
+                            <h4>Task Progress</h4>
+                        </div>
+                        <div class="analytics-row">
+                            <div class="donut-chart-placeholder">
+                                <div class="inner-text">0%<br><small>Completed</small></div>
+                            </div>
+                            <div class="chart-legends">
+                                <p><span class="dot dot-green"></span> Completed <strong id="legend-completed">0</strong></p>
+                                <p><span class="dot dot-orange"></span> Pending <strong id="legend-pending">0</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
